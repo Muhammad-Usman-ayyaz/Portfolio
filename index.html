@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muhammad Usman — Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* VOICE: bold, warm, energetic web developer
+   IDEA: a career as a git commit graph that draws itself while you scroll
+   PICTURE: floating code window in the hero; the pinned graph in the journey section
+   COLOUR and TYPE: tangerine + ink + teal; Sora 800 display, Manrope body, JetBrains Mono for code
+   LAYOUT: hero, marquee, count-up stats, scroll journey, web work, AI work, skills, contact */
+        :root {
+            color-scheme: light dark;
+            --bg: light-dark(#fff, #14110f);
+            --ink: light-dark(#14110f, #f6f1ec);
+            --mute: light-dark(#6a625b, #b2a99f);
+            --line: light-dark(#eadfd5, #2c2621);
+            --card: light-dark(#f8f3ee, #1d1915);
+            --or: light-dark(#ff5a1f, #ff6a35);
+            --teal: light-dark(#00a596, #2fd9c5)
+        }
+
+        :root[data-theme=light] {
+            color-scheme: light
+        }
+
+        :root[data-theme=dark] {
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box;
+            min-width: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 72px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16.5px/1.6 Manrope, system-ui, sans-serif;
+            overflow-x: clip
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Sora, Manrope, sans-serif;
+            line-height: 1.05;
+            text-wrap: balance;
+            margin: 0
+        }
+
+        h2 {
+            font-size: clamp(32px, 4.8vw, 54px);
+            font-weight: 800;
+            letter-spacing: -.03em
+        }
+
+        a {
+            color: inherit
+        }
+
+        .band {
+            padding: clamp(48px, 7vw, 104px) max(5vw, 16px)
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: 0 auto
+        }
+
+        .lede {
+            color: var(--mute);
+            max-width: 60ch;
+            margin: 14px 0 0
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 14px;
+            font: 800 15px Manrope, sans-serif;
+            text-decoration: none;
+            border: 2px solid #14110f;
+            color: #14110f;
+            background: transparent;
+            cursor: pointer;
+            transition: transform .2s
+        }
+
+        .btn:hover {
+            transform: translateY(-3px)
+        }
+
+        .btn.dk {
+            background: #14110f;
+            color: #fff
+        }
+
+        .btn:focus-visible,
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--teal);
+            outline-offset: 3px
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1);
+            transition-delay: var(--d, 0s)
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: var(--teal);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 30
+        }
+
+        html.js-intro #site {
+            opacity: 0
+        }
+
+        #clip {
+            overflow: clip
+        }
+
+        #zh {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            z-index: 25;
+            padding: 10px 22px;
+            border-radius: 99px;
+            background: #14110f;
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            pointer-events: none;
+            animation: bobz 1.8s ease-in-out infinite
+        }
+
+        @keyframes bobz {
+            50% {
+                margin-bottom: 12px
+            }
+        }
+
+        html.zooming .ln {
+            animation-play-state: paused
+        }
+
+        .w {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-bottom: .14em;
+            margin-bottom: -.14em
+        }
+
+        .w>span {
+            display: inline-block;
+            transform: translateY(112%);
+            transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+            transition-delay: calc(var(--i)*.08s)
+        }
+
+        .split.in .w>span {
+            transform: none
+        }
+
+        .hint {
+            position: absolute;
+            left: 50%;
+            bottom: 16px;
+            width: 26px;
+            height: 42px;
+            border: 3px solid #14110f;
+            border-radius: 14px;
+            transform: translateX(-50%);
+            z-index: 1
+        }
+
+        .hint::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 7px;
+            width: 5px;
+            height: 9px;
+            margin-left: -2.5px;
+            border-radius: 3px;
+            background: #14110f;
+            animation: wheel 1.6s infinite
+        }
+
+        @keyframes wheel {
+            to {
+                transform: translateY(14px);
+                opacity: 0
+            }
+        }
+
+        .brow {
+            translate: 0 var(--py, 0px)
+        }
+
+        @media(max-width:700px) {
+            .hint {
+                display: none
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .w>span {
+                transform: none
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+    <script>
+        (function () { var d = document.documentElement; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { d.classList.add('js-intro'); setTimeout(function () { d.classList.remove('js-intro') }, 2500) } })();
+    </script>
+</head>
+
+<body>
+    <div id="prog"></div>
+    <div id="zh">Scroll to zoom out ↓</div>
+    <div id="clip">
+        <div id="zs"></div>
+        <div id="site">
+
+            <style>
+                nav {
+                    position: sticky;
+                    top: 0;
+                    z-index: 20;
+                    background: var(--or)
+                }
+
+                nav .wrap {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 10px max(5vw, 16px);
+                    flex-wrap: wrap
+                }
+
+                .logo {
+                    font: 800 20px Sora, sans-serif;
+                    text-decoration: none;
+                    color: #14110f
+                }
+
+                .links {
+                    display: flex;
+                    gap: 2px;
+                    margin-left: auto;
+                    overflow-x: auto
+                }
+
+                .links a {
+                    flex: none;
+                    text-decoration: none;
+                    font-weight: 800;
+                    padding: 9px 13px;
+                    border-radius: 10px;
+                    color: #14110f
+                }
+
+                .links a:hover {
+                    background: rgba(20, 17, 15, .14)
+                }
+
+                @media(max-width:600px) {
+                    .links {
+                        margin-left: 0;
+                        width: 100%
+                    }
+                }
+            </style>
+            <nav>
+                <div class="wrap">
+                    <a class="logo" href="#top">M. Usman</a>
+                    <div class="links"><a href="#journey">Journey</a><a href="#web">Web work</a><a href="#ai">AI</a><a
+                            href="#skills">Skills</a><a href="#contact">Contact</a></div>
+                </div>
+            </nav>
+
+            <style>
+                .hero {
+                    background: var(--or);
+                    color: #14110f;
+                    position: relative;
+                    overflow: hidden;
+                    padding-top: clamp(32px, 5vw, 72px)
+                }
+
+                .hero .wrap {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+                    gap: clamp(24px, 4vw, 56px);
+                    align-items: center;
+                    position: relative;
+                    z-index: 1
+                }
+
+                .orb {
+                    position: absolute;
+                    border-radius: 50%;
+                    background: #14110f;
+                    opacity: .08;
+                    will-change: transform
+                }
+
+                .pill {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-weight: 800;
+                    font-size: 14px;
+                    padding: 7px 16px;
+                    border-radius: 99px;
+                    background: #14110f;
+                    color: #fff
+                }
+
+                .pill b {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #2fd9c5;
+                    animation: pulse 1.6s infinite
+                }
+
+                @keyframes pulse {
+                    50% {
+                        opacity: .25;
+                        transform: scale(1.6)
+                    }
+                }
+
+                .hero h1 {
+                    font-size: clamp(46px, 8vw, 104px);
+                    font-weight: 800;
+                    letter-spacing: -.05em;
+                    margin: 20px 0 14px
+                }
+
+                .hero .big {
+                    font: 800 clamp(22px, 3vw, 34px) Sora, sans-serif;
+                    margin: 0 0 14px
+                }
+
+                .rot {
+                    display: inline-block;
+                    background: #14110f;
+                    color: #ff8a5c;
+                    padding: 2px 14px;
+                    border-radius: 12px;
+                    transition: opacity .35s, transform .35s
+                }
+
+                .rot.out {
+                    opacity: 0;
+                    transform: translateY(10px)
+                }
+
+                .hero p.d {
+                    font-size: 18px;
+                    max-width: 46ch;
+                    margin: 0
+                }
+
+                .cta {
+                    display: flex;
+                    gap: 12px;
+                    flex-wrap: wrap;
+                    margin-top: 28px
+                }
+
+                .code {
+                    background: #14110f;
+                    border-radius: 24px;
+                    padding: 0 0 22px;
+                    box-shadow: 14px 14px 0 rgba(20, 17, 15, .25);
+                    animation: float 6s ease-in-out infinite;
+                    position: relative
+                }
+
+                @keyframes float {
+                    50% {
+                        transform: translateY(-14px) rotate(-.8deg)
+                    }
+                }
+
+                .code .bar {
+                    display: flex;
+                    gap: 8px;
+                    padding: 16px 20px
+                }
+
+                .code .bar i {
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%
+                }
+
+                .code pre {
+                    margin: 0;
+                    padding: 0 24px;
+                    font: 500 clamp(12.5px, 1.5vw, 15.5px)/1.9 "JetBrains Mono", monospace;
+                    color: #f6f1ec;
+                    overflow: hidden
+                }
+
+                .ln {
+                    display: block;
+                    overflow: hidden;
+                    white-space: pre;
+                    width: 0;
+                    animation: type .9s steps(34) forwards;
+                    animation-delay: calc(var(--d) + var(--t0, 0s))
+                }
+
+                @keyframes type {
+                    to {
+                        width: 100%
+                    }
+                }
+
+                .k {
+                    color: #ff8a5c
+                }
+
+                .s {
+                    color: #2fd9c5
+                }
+
+                .c {
+                    color: #b2a99f
+                }
+
+                .chip {
+                    position: absolute;
+                    padding: 8px 16px;
+                    border-radius: 99px;
+                    font-weight: 800;
+                    font-size: 14px;
+                    background: #fff;
+                    color: #14110f;
+                    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45);
+                    animation: bob 4s ease-in-out infinite;
+                    animation-delay: var(--d)
+                }
+
+                @keyframes bob {
+                    50% {
+                        transform: translateY(-12px)
+                    }
+                }
+
+                @media(max-width:860px) {
+                    .hero .wrap {
+                        grid-template-columns: minmax(0, 1fr)
+                    }
+
+                    .chip {
+                        display: none
+                    }
+                }
+            </style>
+            <header class="band hero" id="top">
+                <div class="orb" style="width:380px;height:380px;right:-120px;top:-100px" data-p=".25"></div>
+                <div class="orb" style="width:200px;height:200px;left:38%;bottom:-70px" data-p=".5"></div>
+                <div class="hint" aria-hidden="true"></div>
+                <div class="wrap">
+                    <div>
+                        <span class="pill"><b></b>Interning at Codeinity Solutions</span>
+                        <h1><span id="m">M</span>uhammad Usman</h1>
+                        <p class="big">Web developer who builds <span class="rot" id="rot">websites</span></p>
+                        <p class="d">MERN stack, clean interfaces and fast pages. Second-year CS student at COMSATS
+                            Lahore on a merit scholarship, with AI as my second focus.</p>
+                        <div class="cta">
+                            <a class="btn dk" href="#web">See my web work</a>
+                            <a class="btn" href="https://github.com/Muhammad-Usman-ayyaz" target="_blank"
+                                rel="noopener">GitHub</a>
+                            <a class="btn" href="https://usman-resume.vercel.app/" target="_blank"
+                                rel="noopener">Resume</a>
+                        </div>
+                    </div>
+                    <div style="position:relative;padding:20px 0">
+                        <span class="chip" style="left:-18px;top:-6px;--d:0s">React</span>
+                        <span class="chip" style="right:-8px;top:34px;--d:.8s">Node.js</span>
+                        <span class="chip" style="left:-26px;bottom:60px;--d:1.4s">MongoDB</span>
+                        <span class="chip" style="right:10px;bottom:-4px;--d:.4s">Tailwind</span>
+                        <div class="code" aria-label="Code window describing the developer">
+                            <div class="bar"><i style="background:#ff6a35"></i><i style="background:#ffc36b"></i><i
+                                    style="background:#2fd9c5"></i></div>
+                            <pre><span class="ln" style="--d:.4s"><span class="k">const</span> dev = {</span><span class="ln" style="--d:1.3s">  name: <span class="s">"Muhammad Usman"</span>,</span><span class="ln" style="--d:2.2s">  focus: <span class="s">"Web development"</span>,</span><span class="ln" style="--d:3.1s">  stack: [<span class="s">"Mongo"</span>, <span class="s">"Express"</span>,</span><span class="ln" style="--d:4s">          <span class="s">"React"</span>, <span class="s">"Node"</span>],</span><span class="ln" style="--d:4.9s">  also: <span class="s">"AI integration"</span>,</span><span class="ln" style="--d:5.8s">  open: <span class="k">true</span></span><span class="ln" style="--d:6.7s">};</span></pre>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <style>
+                .mq {
+                    background: #14110f;
+                    color: #fff;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    padding: 16px 0;
+                    border-block: 1px solid #2c2621
+                }
+
+                .mq div {
+                    display: inline-flex;
+                    gap: 44px;
+                    animation: slide 28s linear infinite;
+                    padding-right: 44px
+                }
+
+                .mq span {
+                    font: 800 20px Sora, sans-serif
+                }
+
+                .mq span::after {
+                    content: "✦";
+                    color: #ff7a45;
+                    margin-left: 44px
+                }
+
+                @keyframes slide {
+                    to {
+                        transform: translateX(-50%)
+                    }
+                }
+
+                .stats {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 20px
+                }
+
+                .stat b {
+                    display: block;
+                    font: 800 clamp(38px, 5.5vw, 68px)/1 Sora, sans-serif;
+                    color: var(--or)
+                }
+
+                .stat span {
+                    color: var(--mute);
+                    font-weight: 500
+                }
+
+                @media(max-width:700px) {
+                    .stats {
+                        grid-template-columns: repeat(2, minmax(0, 1fr))
+                    }
+                }
+            </style>
+            <div class="mq" aria-hidden="true">
+                <div id="mq"></div>
+            </div>
+            <section class="band" style="padding-block:clamp(36px,5vw,64px)">
+                <div class="wrap stats">
+                    <div class="stat rv"><b data-n="3">0</b><span>internships: tech, research, HR</span></div>
+                    <div class="stat rv" style="--d:.1s"><b data-n="11">0</b><span>public GitHub repositories</span>
+                    </div>
+                    <div class="stat rv" style="--d:.2s"><b data-n="3">0</b><span>web and AI projects</span></div>
+                    <div class="stat rv" style="--d:.3s"><b data-n="2028">0</b><span>BSCS graduation year</span></div>
+                </div>
+            </section>
+
+            <style>
+                #journey {
+                    background: #14110f;
+                    color: #fff
+                }
+
+                #journey .lede {
+                    color: #b2a99f
+                }
+
+                .jr {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    gap: clamp(24px, 4vw, 64px);
+                    margin-top: 36px
+                }
+
+                .pin {
+                    position: sticky;
+                    top: 86px;
+                    align-self: start
+                }
+
+                .pin svg {
+                    width: 100%;
+                    height: auto;
+                    display: block
+                }
+
+                .step {
+                    min-height: 62vh;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    gap: 8px;
+                    opacity: .28;
+                    transform: scale(.96);
+                    transition: opacity .4s, transform .4s;
+                    transform-origin: left
+                }
+
+                .step.on {
+                    opacity: 1;
+                    transform: none
+                }
+
+                .step small {
+                    font-weight: 800;
+                    color: #2fd9c5;
+                    font-size: 14px
+                }
+
+                .step h3 {
+                    font-size: clamp(26px, 3.4vw, 40px);
+                    font-weight: 800;
+                    letter-spacing: -.02em
+                }
+
+                .step p {
+                    margin: 0;
+                    color: #d8cfc6;
+                    max-width: 42ch
+                }
+
+                .gl {
+                    font: 800 15px Manrope, sans-serif;
+                    fill: #fff;
+                    transition: opacity .4s
+                }
+
+                .gs {
+                    font: 500 12.5px Manrope, sans-serif;
+                    fill: #b2a99f
+                }
+
+                .nd {
+                    transition: opacity .4s, transform .4s;
+                    transform-box: fill-box;
+                    transform-origin: center
+                }
+
+                @media(max-width:860px) {
+                    .jr {
+                        grid-template-columns: minmax(0, 1fr)
+                    }
+
+                    .pin {
+                        position: static
+                    }
+
+                    .step {
+                        min-height: 0;
+                        opacity: 1;
+                        transform: none;
+                        padding: 18px 0;
+                        border-top: 1px solid #2c2621
+                    }
+                }
+            </style>
+            <section class="band" id="journey">
+                <div class="wrap">
+                    <h2>My journey, as a git log</h2>
+                    <p class="lede">Scroll down. Each commit lights up as the story moves forward.</p>
+                    <div class="jr" id="jr">
+                        <div class="pin"><svg viewBox="0 0 560 430" role="img" aria-label="Career commit graph">
+                                <path id="p1" d="M60 400 V30" stroke="#ff7a45" fill="none" stroke-width="5"
+                                    stroke-linecap="round" />
+                                <path id="p2" d="M60 335 C60 310 150 315 150 285 V225 C150 200 60 212 60 185"
+                                    stroke="#fff" fill="none" stroke-width="5" stroke-linecap="round" />
+                                <path id="p3" d="M60 100 C120 100 240 108 240 80" stroke="#2fd9c5" fill="none"
+                                    stroke-width="5" stroke-linecap="round" />
+                                <g id="nodes"></g>
+                            </svg></div>
+                        <div id="steps"></div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .row {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+                    gap: clamp(24px, 5vw, 72px);
+                    align-items: center;
+                    margin-top: clamp(48px, 7vw, 96px)
+                }
+
+                .row.flip {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr)
+                }
+
+                .row.flip .bw {
+                    order: 2
+                }
+
+                .bw {
+                    perspective: 1200px
+                }
+
+                .brow {
+                    border-radius: 20px;
+                    overflow: hidden;
+                    background: #14110f;
+                    box-shadow: 16px 18px 0 color-mix(in srgb, var(--or) 35%, transparent);
+                    transition: transform .3s;
+                    transform-style: preserve-3d
+                }
+
+                .brow .tb {
+                    display: flex;
+                    align-items: center;
+                    gap: 7px;
+                    padding: 12px 16px
+                }
+
+                .brow .tb i {
+                    width: 11px;
+                    height: 11px;
+                    border-radius: 50%;
+                    background: #4a4039
+                }
+
+                .brow .tb span {
+                    margin-left: 10px;
+                    flex: 1;
+                    background: #26201b;
+                    color: #b2a99f;
+                    border-radius: 8px;
+                    padding: 4px 12px;
+                    font: 500 12.5px "JetBrains Mono", monospace;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap
+                }
+
+                .brow svg {
+                    display: block;
+                    width: 100%;
+                    height: auto
+                }
+
+                .tx h3 {
+                    font-size: clamp(28px, 3.6vw, 44px);
+                    font-weight: 800;
+                    letter-spacing: -.03em
+                }
+
+                .tx p {
+                    color: var(--mute);
+                    margin: 14px 0
+                }
+
+                .chips {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    margin-bottom: 20px
+                }
+
+                .chips span {
+                    font-size: 13px;
+                    font-weight: 800;
+                    padding: 5px 12px;
+                    border-radius: 99px;
+                    border: 1.5px solid var(--line)
+                }
+
+                .go {
+                    display: inline-flex;
+                    align-items: center;
+                    min-height: 48px;
+                    padding: 0 22px;
+                    border-radius: 14px;
+                    background: var(--or);
+                    color: #14110f;
+                    font-weight: 800;
+                    text-decoration: none;
+                    transition: transform .2s, box-shadow .2s
+                }
+
+                .go:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 12px 0 -4px rgba(20, 17, 15, .2)
+                }
+
+                .more {
+                    margin-top: 56px;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    align-items: center
+                }
+
+                .more a {
+                    display: inline-flex;
+                    align-items: center;
+                    min-height: 44px;
+                    padding: 0 16px;
+                    border-radius: 12px;
+                    border: 1.5px solid var(--line);
+                    text-decoration: none;
+                    font-weight: 700;
+                    transition: border-color .2s
+                }
+
+                .more a:hover {
+                    border-color: var(--or)
+                }
+
+                @media(max-width:860px) {
+
+                    .row,
+                    .row.flip {
+                        grid-template-columns: minmax(0, 1fr)
+                    }
+
+                    .row.flip .bw {
+                        order: 0
+                    }
+                }
+            </style>
+            <section class="band" id="web">
+                <div class="wrap">
+                    <h2>Web development work</h2>
+                    <p class="lede">My main focus. Interfaces built with HTML, CSS and JavaScript that talk to real
+                        APIs.</p>
+                    <div class="row">
+                        <div class="bw rv">
+                            <div class="brow tilt">
+                                <div class="tb"><i></i><i></i><i></i><span>usmanweather.vercel.app</span></div>
+                                <svg viewBox="0 0 300 200">
+                                    <defs>
+                                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0" stop-color="#ff7a45" />
+                                            <stop offset="1" stop-color="#ffc36b" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="300" height="200" fill="url(#sky)" />
+                                    <circle cx="214" cy="80" r="38" fill="#fff4c2">
+                                        <animate attributeName="r" values="38;44;38" dur="4s"
+                                            repeatCount="indefinite" />
+                                    </circle>
+                                    <circle cx="214" cy="80" r="56" fill="#fff4c2" opacity=".3" />
+                                    <g fill="#fff">
+                                        <ellipse cx="104" cy="128" rx="62" ry="24" />
+                                        <circle cx="84" cy="114" r="24" />
+                                        <circle cx="118" cy="104" r="30" />
+                                        <animateTransform attributeName="transform" type="translate"
+                                            values="0 0;16 0;0 0" dur="7s" repeatCount="indefinite" />
+                                    </g><text x="28" y="60" font-family="Sora" font-weight="800" font-size="40"
+                                        fill="#14110f">31°</text><text x="30" y="180" font-family="Manrope"
+                                        font-weight="800" font-size="14" fill="#14110f">Lahore · sunny</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="tx rv">
+                            <h3>Weather App</h3>
+                            <p>Real-time weather from the OpenWeatherMap API. The background changes with the
+                                conditions, so a rainy city looks different from a sunny one.</p>
+                            <div class="chips"><span>JavaScript</span><span>REST
+                                    API</span><span>HTML</span><span>CSS</span></div><a class="go"
+                                href="https://usmanweather.vercel.app/" target="_blank" rel="noopener">View live site
+                                →</a>
+                        </div>
+                    </div>
+                    <div class="row flip">
+                        <div class="bw rv">
+                            <div class="brow tilt">
+                                <div class="tb"><i></i><i></i><i></i><span>usmangithubprofilefinder.vercel.app</span>
+                                </div>
+                                <svg viewBox="0 0 300 200">
+                                    <rect width="300" height="200" fill="#1d1915" />
+                                    <rect x="30" y="24" width="240" height="38" rx="19" fill="#fff" />
+                                    <circle cx="54" cy="43" r="10" fill="none" stroke="#14110f" stroke-width="3" />
+                                    <path d="M62 51l8 8" stroke="#14110f" stroke-width="3" stroke-linecap="round" />
+                                    <rect x="82" y="37" width="100" height="11" rx="5" fill="#cfc6bd" />
+                                    <circle cx="70" cy="110" r="26" fill="#ff7a45" />
+                                    <rect x="108" y="96" width="90" height="10" rx="5" fill="#fff" />
+                                    <rect x="108" y="114" width="60" height="8" rx="4" fill="#8a8077" />
+                                    <g id="heat"></g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="tx rv">
+                            <h3>GitHub Profile Finder</h3>
+                            <p>Type any GitHub username and see the profile and top repositories instantly. Built to
+                                practise working with a live API and handling loading and error states.</p>
+                            <div class="chips"><span>JavaScript</span><span>GitHub
+                                    API</span><span>HTML</span><span>CSS</span></div><a class="go"
+                                href="https://usmangithubprofilefinder.vercel.app/" target="_blank" rel="noopener">View
+                                live site →</a>
+                        </div>
+                    </div>
+                    <div class="more rv" id="repos"></div>
+                </div>
+            </section>
+
+            <style>
+                #ai {
+                    background: var(--card);
+                    border-block: 1px solid var(--line)
+                }
+
+                .aic {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    gap: clamp(24px, 5vw, 72px);
+                    align-items: center;
+                    margin-top: 44px;
+                    background: #14110f;
+                    color: #fff;
+                    border-radius: 32px;
+                    overflow: hidden
+                }
+
+                .aic .art {
+                    background: var(--or);
+                    display: grid;
+                    place-items: center;
+                    padding: clamp(24px, 4vw, 56px);
+                    align-self: stretch
+                }
+
+                .aic .art svg {
+                    width: 100%;
+                    max-width: 380px;
+                    height: auto;
+                    filter: drop-shadow(10px 12px 0 rgba(20, 17, 15, .25));
+                    animation: float 6s ease-in-out infinite
+                }
+
+                .aic .tx {
+                    padding: clamp(24px, 4vw, 52px) clamp(24px, 4vw, 52px) clamp(24px, 4vw, 52px) 0
+                }
+
+                .aic .tx p {
+                    color: #d8cfc6
+                }
+
+                .aic .chips span {
+                    border-color: #4a4039;
+                    color: #fff
+                }
+
+                .badge {
+                    display: inline-block;
+                    font-weight: 800;
+                    font-size: 13px;
+                    padding: 5px 12px;
+                    border-radius: 99px;
+                    background: #2fd9c5;
+                    color: #14110f;
+                    margin-bottom: 14px
+                }
+
+                .mv {
+                    display: inline-block;
+                    animation: mv 3s ease-in-out infinite
+                }
+
+                @keyframes mv {
+
+                    40%,
+                    60% {
+                        transform: translate(32.5px, -32.5px)
+                    }
+                }
+
+                @media(max-width:860px) {
+                    .aic {
+                        grid-template-columns: minmax(0, 1fr)
+                    }
+
+                    .aic .tx {
+                        padding: 0 24px 28px
+                    }
+                }
+            </style>
+            <section class="band" id="ai">
+                <div class="wrap">
+                    <h2>AI, my second focus</h2>
+                    <p class="lede">I add AI to web apps: NLP tools at Codeinity, and a game with a computer opponent.
+                    </p>
+                    <div class="aic rv">
+                        <div class="art"><svg viewBox="0 0 320 320" role="img" aria-label="Chess board">
+                                <rect width="320" height="320" rx="20" fill="#14110f" />
+                                <g id="board"></g>
+                            </svg></div>
+                        <div class="tx"><span class="badge">Project lead</span>
+                            <h3 style="font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.03em">AI chess
+                                game</h3>
+                            <p>A chess game where you play against an AI opponent. I led the team that built it, from
+                                the game rules to the interface.</p>
+                            <div class="chips"><span>AI opponent</span><span>Game logic</span><span>Team lead</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .sk {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: clamp(24px, 4vw, 64px);
+                    margin-top: 36px
+                }
+
+                .sk h3 {
+                    font-size: 22px;
+                    font-weight: 700;
+                    margin-bottom: 18px
+                }
+
+                .bar2 {
+                    margin-bottom: 16px
+                }
+
+                .bar2 .t {
+                    display: flex;
+                    justify-content: space-between;
+                    font-weight: 800;
+                    margin-bottom: 6px
+                }
+
+                .bar2 .t span {
+                    color: var(--mute);
+                    white-space: nowrap
+                }
+
+                .bar2 .tr {
+                    height: 12px;
+                    border-radius: 99px;
+                    background: var(--card);
+                    border: 1px solid var(--line);
+                    overflow: hidden
+                }
+
+                .bar2 .tr i {
+                    display: block;
+                    height: 100%;
+                    width: 0;
+                    border-radius: 99px;
+                    background: var(--c);
+                    transition: width 1.4s cubic-bezier(.2, .8, .2, 1)
+                }
+
+                .lang {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    margin-top: 28px
+                }
+
+                .lang span {
+                    padding: 9px 18px;
+                    border-radius: 99px;
+                    background: var(--card);
+                    border: 1px solid var(--line);
+                    font-weight: 700
+                }
+
+                .edu {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 16px;
+                    margin-top: 48px
+                }
+
+                .edu div {
+                    padding: 22px;
+                    border-radius: 20px;
+                    background: var(--card);
+                    border: 1px solid var(--line)
+                }
+
+                .edu b {
+                    display: block;
+                    font: 700 18px Sora, sans-serif;
+                    margin-bottom: 4px
+                }
+
+                .edu small {
+                    color: var(--mute)
+                }
+
+                .edu .aw {
+                    background: var(--or);
+                    border-color: var(--or);
+                    color: #14110f
+                }
+
+                .edu .aw small {
+                    color: #14110f
+                }
+
+                @media(max-width:760px) {
+
+                    .sk,
+                    .edu {
+                        grid-template-columns: minmax(0, 1fr)
+                    }
+                }
+            </style>
+            <section class="band" id="skills">
+                <div class="wrap">
+                    <h2>Skills and education</h2>
+                    <p class="lede">My own rating of where I stand today. Web first.</p>
+                    <div class="sk">
+                        <div class="rv">
+                            <h3>Web development</h3>
+                            <div id="sk1"></div>
+                        </div>
+                        <div class="rv" style="--d:.15s">
+                            <h3>Tools and more</h3>
+                            <div id="sk2"></div>
+                        </div>
+                    </div>
+                    <div class="lang rv"><span>Urdu · native</span><span>English · fluent</span><span>Punjabi ·
+                            conversational</span></div>
+                    <div class="edu">
+                        <div class="aw rv"><b>Merit Scholarship</b><small>COMSATS University Lahore</small></div>
+                        <div class="rv" style="--d:.1s"><b>BS Computer Science</b>COMSATS University
+                            Lahore<br><small>2024 – 2028</small></div>
+                        <div class="rv" style="--d:.2s"><b>A-levels</b>Lahore College of Arts &amp;
+                            Sciences<br><small>2022 – 2024</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .contact {
+                    background: #14110f;
+                    color: #fff;
+                    text-align: center;
+                    position: relative;
+                    overflow: hidden
+                }
+
+                .contact h2 {
+                    font-size: clamp(38px, 7vw, 88px);
+                    color: #fff
+                }
+
+                .contact h2 span {
+                    color: #ff7a45
+                }
+
+                .contact p {
+                    color: #d8cfc6;
+                    max-width: 50ch;
+                    margin: 16px auto 0
+                }
+
+                .mail {
+                    display: inline-flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 12px;
+                    margin-top: 30px;
+                    padding: 10px 10px 10px 22px;
+                    border-radius: 18px;
+                    background: #26201b;
+                    font-weight: 800;
+                    font-size: clamp(15px, 2vw, 19px)
+                }
+
+                .mail button {
+                    min-height: 46px;
+                    padding: 0 20px;
+                    border-radius: 12px;
+                    border: 0;
+                    background: #ff6a35;
+                    color: #14110f;
+                    font: 800 15px Manrope, sans-serif;
+                    cursor: pointer
+                }
+
+                .soc {
+                    display: flex;
+                    gap: 12px;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    margin-top: 24px
+                }
+
+                .soc .btn {
+                    color: #fff;
+                    border-color: #fff
+                }
+
+                footer {
+                    text-align: center;
+                    padding: 20px 16px;
+                    font-size: 14px;
+                    color: var(--mute)
+                }
+            </style>
+            <section class="band contact" id="contact">
+                <div class="wrap rv">
+                    <h2>Need a website?<br><span>Let's build it.</span></h2>
+                    <p>Open to internships, freelance web work and team projects. Email is the fastest way to reach me.
+                    </p>
+                    <div class="mail"><span>usmanayyazali@gmail.com</span><button id="copy" type="button">Copy
+                            email</button></div>
+                    <div class="soc">
+                        <a class="btn" href="https://github.com/Muhammad-Usman-ayyaz" target="_blank"
+                            rel="noopener">GitHub</a>
+                        <a class="btn" href="https://usman-resume.vercel.app/" target="_blank" rel="noopener">Full
+                            resume</a>
+                    </div>
+                </div>
+            </section>
+            <footer>© 2026 Muhammad Usman · Lahore, Pakistan</footer>
+        </div>
+    </div>
+
+    <script>
+        {
+            const $ = id => document.getElementById(id), rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+            const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+            /* rotating words */
+            const words = ['websites', 'MERN apps', 'web interfaces', 'AI features']; let wi = 0; const rot = $('rot');
+            if (!rm) setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out') }, 350) }, 2400);
+
+            /* marquee */
+            const tech = ['MongoDB', 'Express', 'React', 'Node.js', 'Tailwind CSS', 'JavaScript', 'HTML5', 'CSS3', 'REST APIs', 'Git', 'Figma', 'Python', 'C++'];
+            const m = tech.map(t => `<span>${t}</span>`).join(''); $('mq').innerHTML = m + m;
+
+            /* journey data */
+            const nodes = [
+                { x: 60, y: 400, c: '#ff7a45', l: 'A-levels', s: 'LCAS · 2022', h: 'A-levels', t: 'Lahore College of Arts & Sciences, 2022 to 2024.', d: '2022' },
+                { x: 60, y: 335, c: '#ff7a45', l: 'BSCS starts', s: 'COMSATS · merit scholarship', h: 'BS Computer Science', t: 'Started at COMSATS University Lahore on a merit scholarship. Focus on software engineering, NLP and databases.', d: '2024' },
+                { x: 150, y: 285, c: '#fff', l: 'Research intern', s: 'LUMS · nanofibers', h: 'Research intern at LUMS', t: 'Nanofiber synthesis and applications, with lab work and data analysis.', d: 'Early to May 2024' },
+                { x: 150, y: 225, c: '#fff', l: 'HR intern', s: 'Shaukat Khanum', h: 'HR intern at Shaukat Khanum', t: 'HR administration, personnel management and communication processes.', d: 'May to Aug 2024' },
+                { x: 60, y: 135, c: '#ff7a45', l: 'Codeinity Solutions', s: 'Full stack intern', h: 'Full Stack Developer intern', t: 'A 12-week MERN Stack and AI integration program at Codeinity Solutions.', d: 'Jun 2026' },
+                { x: 240, y: 80, c: '#2fd9c5', l: 'MERN + AI apps', s: 'building now', h: 'Building MERN and AI apps', t: 'Full-stack applications with NLP tools plugged in.', d: 'Now' },
+                { x: 60, y: 30, c: '#ff7a45', l: 'HEAD', s: 'open to work', h: 'What is next?', t: 'Open to internships, freelance web projects and team collaborations.', d: 'Next', head: 1 }
+            ];
+            $('nodes').innerHTML = nodes.map((n, i) => `<g class="nd" data-i="${i}"><circle cx="${n.x}" cy="${n.y}" r="${n.head ? 13 : 11}" fill="#14110f" stroke="${n.c}" stroke-width="5"/>${n.head ? `<circle cx="${n.x}" cy="${n.y}" r="5" fill="#2fd9c5"/>` : ''}<text class="gl" x="${n.x + 24}" y="${n.y - 1}">${n.l}</text><text class="gs" x="${n.x + 24}" y="${n.y + 16}">${n.s}</text></g>`).join('');
+            $('steps').innerHTML = nodes.map((n, i) => `<div class="step" data-i="${i}"><small>${n.d}</small><h3>${n.h}</h3><p>${n.t}</p></div>`).join('');
+            const P = ['p1', 'p2', 'p3'].map($), L = P.map(p => p.getTotalLength()); P.forEach((p, i) => { p.style.strokeDasharray = L[i] });
+            const nd = [...document.querySelectorAll('.nd')], st = [...document.querySelectorAll('.step')], jr = $('jr');
+            const narrow = matchMedia('(max-width:860px)');
+            function journey() {
+                let p = 1;
+                if (!narrow.matches && !rm) { const r = jr.getBoundingClientRect(), vh = innerHeight; p = clamp((vh * .45 - r.top) / (r.height - vh * .3)) }
+                const f = [p, clamp((p - .15) / .38), clamp((p - .55) / .2)];
+                P.forEach((e, i) => e.style.strokeDashoffset = L[i] * (1 - f[i]));
+                const a = Math.round(p * (nodes.length - 1));
+                nd.forEach((g, i) => { const on = i <= a || narrow.matches || rm; g.style.opacity = on ? 1 : .12; g.style.transform = i === a && !narrow.matches ? 'scale(1.12)' : 'none' });
+                st.forEach((s, i) => s.classList.toggle('on', i === a));
+            }
+
+            /* scroll loop */
+            const prog = $('prog'), orbs = [...document.querySelectorAll('.orb')]; let tick = false;
+            function onScroll() {
+                zoom();
+                const h = document.documentElement; prog.style.transform = `scaleX(${scrollY / (h.scrollHeight - innerHeight || 1)})`;
+                if (!rm) orbs.forEach(o => o.style.transform = `translateY(${Math.max(0, scrollY - Z.D) * o.dataset.p}px)`);
+                if (!rm) document.querySelectorAll('.brow').forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) / innerHeight * -34) + 'px') });
+                journey(); tick = false;
+            }
+            addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll) } }, { passive: true });
+            addEventListener('resize', () => { zsetup(); onScroll() });
+
+            /* reveal + count up */
+            const io = new IntersectionObserver(es => es.forEach(e => {
+                if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+                const b = e.target.querySelector('[data-n]'); if (b) { const to = +b.dataset.n; if (rm) { b.textContent = to; return } const t0 = performance.now(); (function f(t) { const k = clamp((t - t0) / 1400); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f) })(t0) }
+            }), { threshold: .2 });
+            document.querySelectorAll('.rv').forEach(e => io.observe(e));
+            document.querySelectorAll('h2').forEach(h => { if (h.children.length) return; h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' '); h.classList.add('split'); io.observe(h) });
+
+            /* magnetic buttons */
+            if (!rm) document.querySelectorAll('.btn,.go,.mail button').forEach(el => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .3 - 3}px)` }); el.addEventListener('pointerleave', () => el.style.transform = '') });
+
+            /* tilt on project windows */
+            if (!rm) document.querySelectorAll('.tilt').forEach(el => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)` }); el.addEventListener('pointerleave', () => el.style.transform = '') });
+
+            /* skill bars */
+            const bar = (n, v, c) => `<div class="bar2"><div class="t">${n}<span>${v}%</span></div><div class="tr"><i data-w="${v}" style="--c:${c}"></i></div></div>`;
+            $('sk1').innerHTML = [['MERN Stack', 95], ['Tailwind CSS', 90], ['Git / GitHub', 90], ['RDBMS', 90], ['Figma (UI/UX)', 85]].map(s => bar(s[0], s[1], 'var(--or)')).join('');
+            $('sk2').innerHTML = [['VS Code', 95], ['C++ / OOP', 90], ['Python / AI integration', 85], ['Linux / Cybersecurity', 80], ['Data structures & algorithms', 80]].map(s => bar(s[0], s[1], 'var(--teal)')).join('');
+            const fill = () => document.querySelectorAll('.bar2 i').forEach(i => i.style.width = i.dataset.w + '%');
+            new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { fill(); o.disconnect() } }, { threshold: .2 }).observe($('sk1'));
+
+            /* chess board with a moving piece */
+            let b = ''; const pcs = { '1,0': '♜', '4,0': '♚', '3,3': '♞', '2,7': '♔', '6,6': '♙' };
+            for (let r = 0; r < 8; r++)for (let c = 0; c < 8; c++) { const x = 30 + c * 32.5, y = 30 + r * 32.5; b += `<rect x="${x}" y="${y}" width="32.5" height="32.5" fill="${(r + c) % 2 ? '#26201b' : '#f6f1ec'}"/>`; const p = pcs[c + ',' + r]; if (p) b += `<text x="${x + 16}" y="${y + 25}" text-anchor="middle" font-size="24" fill="${(r + c) % 2 ? '#2fd9c5' : '#14110f'}">${p}</text>` }
+            b += `<g style="transform-box:fill-box"><text x="${30 + 5 * 32.5 + 16}" y="${30 + 5 * 32.5 + 25}" text-anchor="middle" font-size="24" fill="#ff5a1f"><tspan>♘</tspan><animateTransform attributeName="transform" type="translate" values="0 0;0 0;32.5 -32.5;32.5 -32.5;0 0" keyTimes="0;.3;.45;.8;1" dur="5s" repeatCount="indefinite"/></text></g>`;
+            $('board').innerHTML = b;
+
+            /* github heat strip */
+            let h = ''; for (let i = 0; i < 14; i++)for (let r = 0; r < 3; r++)h += `<rect x="${34 + i * 17}" y="${142 + r * 16}" width="13" height="12" rx="3" fill="#2fd9c5" opacity="${[.15, .35, .6, .95][(i * 7 + r * 3) % 4]}"/>`;
+            $('heat').innerHTML = h;
+
+            $('repos').innerHTML = '<strong style="margin-right:6px">More on GitHub:</strong>' + ['final-project', 'OOP-SEM-149', 'Web_devlopment'].map(r => `<a href="https://github.com/Muhammad-Usman-ayyaz/${r}" target="_blank" rel="noopener">${r}</a>`).join('') + '<a href="https://github.com/Muhammad-Usman-ayyaz?tab=repositories" target="_blank" rel="noopener" style="color:var(--or)">All 11 repos →</a>';
+
+            const cb = $('copy');
+            cb.addEventListener('click', async () => { try { await navigator.clipboard.writeText('usmanayyazali@gmail.com'); cb.textContent = 'Copied ✓' } catch (e) { cb.textContent = 'Select and copy' } setTimeout(() => cb.textContent = 'Copy email', 2200) });
+            /* scroll-driven zoom: the page starts as a giant letter M and zooms out to the full site as you scroll */
+            const D = document.documentElement, site = $('site'), mm = $('m'), zs = $('zs'), zh = $('zh');
+            const Z = { on: false, D: 0, cx: 0, cy: 0, s: 1 };
+            function zsetup() {
+                site.style.transform = '';
+                Z.on = !rm; Z.D = Z.on ? Math.round(innerHeight * 1.6) : 0;
+                zs.style.height = Z.D + 'px';
+                if (!Z.on) { zh.style.display = 'none'; return }
+                const sr = site.getBoundingClientRect(), r = mm.getBoundingClientRect();
+                Z.cx = r.left - sr.left + r.width / 2; Z.cy = r.top - sr.top + r.height / 2;
+                Z.s = Math.min(innerHeight * .85 / r.height, 30);
+                Z.w = sr.width;
+                site.style.transformOrigin = '0 0';
+            }
+            function zoom() {
+                if (!Z.on) return;
+                const y = scrollY;
+                if (y >= Z.D) { if (site.style.transform) site.style.transform = ''; zh.style.opacity = 0; D.classList.remove('zooming'); return }
+                const k = y / Z.D, e = k * (2 - k), vw = innerWidth, vh = innerHeight, sc = Math.pow(Z.s, 1 - e);
+                /* keep the M centred, but never let the page edges slide inside the screen */
+                const tx = Math.max(Z.w * (1 - sc), Math.min(0, vw / 2 + (Z.cx - vw / 2) * e - Z.cx * sc));
+                const ty = Math.min(0, vh / 2 + (Z.cy - vh / 2) * e - Z.cy * sc);
+                site.style.transform = `translate(${tx}px,${ty + y - Z.D}px) scale(${sc})`;
+                zh.style.opacity = Math.max(0, 1 - k * 6);
+                D.classList.toggle('zooming', k < .7);
+            }
+            zsetup(); onScroll();
+            (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { zsetup(); onScroll(); D.classList.remove('js-intro') });
+            setTimeout(() => D.classList.remove('js-intro'), 1800);
+        }
+    </script>
+</body>
+
+</html>
